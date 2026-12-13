@@ -35,7 +35,6 @@ button:focus-visible{outline:2px solid var(--eye);outline-offset:3px}
  <ellipse cx="100" cy="104" rx="3" ry="9" fill="#000"/><ellipse cx="140" cy="104" rx="3" ry="9" fill="#000"/></g>
 </svg>
 <h1>Iside</h1>
-<p>Audiolibro · nove capitoli · <span id="tot"></span></p>
 </header>
 
 <style>
@@ -72,17 +71,15 @@ li.on .t,li.on .n{color:var(--eye)}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 40px}
 </style>
 <main><ol id="list"></ol></main>
-<footer>Letto con voce sintetica. Riprende da dove ti eri fermato.</footer>
 
 <script>
 {
-const C=[["La telefonata","01-la-telefonata.mp3",560],["Il gatto del papà","02-il-gatto-del-papa.mp3",556],["La palazzina","03-la-palazzina.mp3",473],["Ornella, detta Nella","04-ornella-detta-nella.mp3",455],["Iside","05-iside.mp3",390],["Il ricovero","06-il-ricovero.mp3",522],["Il vuoto nello stomaco","07-il-vuoto-nello-stomaco.mp3",479],["Venerdì sera","08-venerdi-sera.mp3",683],["Lunedì","09-lunedi.mp3",357]];
+const C=[["La telefonata","01-la-telefonata.mp3",557],["Il gatto del papà","02-il-gatto-del-papa.mp3",556],["La palazzina","03-la-palazzina.mp3",473],["Ornella, detta Nella","04-ornella-detta-nella.mp3",455],["Iside","05-iside.mp3",390],["Il ricovero","06-il-ricovero.mp3",522],["Il vuoto nello stomaco","07-il-vuoto-nello-stomaco.mp3",479],["Venerdì sera","08-venerdi-sera.mp3",683],["Lunedì","09-lunedi.mp3",357]];
 const $=id=>document.getElementById(id),a=$('a');
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
 let i=0,speeds=[1,1.25,0.9],sp=0;
 const store={get(){try{return JSON.parse(localStorage.getItem('iside')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('iside',JSON.stringify(v))}catch(e){}}};
-$('tot').textContent=Math.round(C.reduce((s,c)=>s+c[2],0)/60)+' minuti';
 $('list').innerHTML=C.map((c,k)=>`<li><button data-k="${k}"><span class="n">${k+1}</span><span class="t">${c[0]}</span><span class="d">${fmt(c[2])}</span></button></li>`).join('');
 const mark=()=>{document.querySelectorAll('#list li').forEach((li,k)=>li.classList.toggle('on',k===i));$('now').textContent=(i+1)+'. '+C[i][0]};
 const load=(k,t)=>{i=k;a.src='audio/'+C[k][1];a.playbackRate=speeds[sp];mark();if(t)a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})};
