@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iside</title>
-<meta name="claude:search" content="Pagina d'ascolto dell'audiolibro del racconto Iside, in nove capitoli. Si sceglie un capitolo e lo si ascolta con un lettore audio che passa da solo al successivo e ricorda il punto raggiunto. Sfondo blu notte con una gatta nera dagli occhi gialli.">
+<meta name="claude:search" content="Pagina d'ascolto dell'audiolibro del racconto Iside, in nove capitoli. Si sceglie un capitolo e lo si ascolta con un lettore audio che passa da solo al successivo e ricorda il punto raggiunto. Sfondo blu notte con il disegno a mano di una gatta su una poltroncina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -21,19 +21,13 @@ button:focus-visible{outline:2px solid var(--eye);outline-offset:3px}
 
 <style>
 .hero{background:var(--deep);padding:48px 20px 36px;text-align:center}
-.hero svg{width:min(260px,62vw);height:auto;display:block;margin:0 auto 22px}
-.eyes{animation:blink 7s infinite;transform-origin:center 112px}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.hero img{width:min(220px,52vw);height:auto;display:block;margin:0 auto 26px;animation:in 1.6s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero h1{font-size:clamp(44px,9vw,64px);letter-spacing:.01em}
 .hero p{color:var(--mute);margin:8px 0 0}
 </style>
 <header class="hero">
-<svg viewBox="0 0 240 200" aria-hidden="true">
- <path d="M50 190 C40 120 62 82 80 70 L74 26 L102 56 Q120 50 138 56 L166 26 L160 70 C178 82 200 120 190 190 Z" fill="#000"/>
- <path d="M188 186 C230 180 236 140 214 118" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round"/>
- <g class="eyes"><ellipse cx="100" cy="104" rx="11" ry="12" fill="var(--eye)"/><ellipse cx="140" cy="104" rx="11" ry="12" fill="var(--eye)"/>
- <ellipse cx="100" cy="104" rx="3" ry="9" fill="#000"/><ellipse cx="140" cy="104" rx="3" ry="9" fill="#000"/></g>
-</svg>
+<img src="gatto.png" alt="Una gatta acciambellata su una poltroncina, disegnata a mano" width="383" height="534">
 <h1>Iside</h1>
 </header>
 
