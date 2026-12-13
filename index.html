@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iside</title>
-<meta name="claude:search" content="Pagina d'ascolto dell'audiolibro del racconto Iside, in nove capitoli. Si sceglie un capitolo e lo si ascolta con un lettore audio che passa da solo al successivo e ricorda il punto raggiunto. Sfondo blu notte con il disegno a mano di una gatta su una poltroncina.">
+<meta name="claude:search" content="Pagina d'ascolto dell'audiolibro del racconto Iside, in nove capitoli. Si tocca un capitolo per ascoltarlo, con i comandi del lettore dentro la riga, che passa da solo al successivo e ricorda il punto raggiunto. Sfondo blu notte con il disegno a mano di una gatta su una poltroncina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -27,67 +27,60 @@ button:focus-visible{outline:2px solid var(--eye);outline-offset:3px}
 .hero p{color:var(--mute);margin:8px 0 0}
 </style>
 <header class="hero">
-<img src="gatto.png" alt="Una gatta acciambellata su una poltroncina, disegnata a mano" width="383" height="534">
+<img src="gatto.gif" alt="Una gatta acciambellata su una poltroncina, disegnata a mano, che sbatte gli occhi" width="383" height="534">
 <h1>Iside</h1>
 </header>
 
-<style>
-.player{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 20px}
-.pw{max-width:720px;margin:0 auto;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
-.pp{width:56px;height:56px;border-radius:50%;border:0;background:var(--eye);color:#10131d;display:grid;place-items:center}
-.pp svg{width:22px;height:22px}
-.now{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:4px}
-input[type=range]{flex:1;accent-color:var(--eye);height:28px}
-.skip{display:flex;gap:6px;margin-top:4px}
-.skip button{background:none;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;min-height:44px}
-</style>
-<section class="player" aria-label="Lettore">
- <div class="pw">
-  <button class="pp" id="pp" aria-label="Riproduci"></button>
-  <div>
-   <div class="now" id="now">La telefonata</div>
-   <div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posizione"><span id="dur">0:00</span></div>
-   <div class="skip"><button id="back">− 15 s</button><button id="fwd">+ 30 s</button><button id="spd" aria-label="Velocità">1×</button></div>
-  </div>
- </div>
- <audio id="a" preload="metadata"></audio>
-</section>
+<audio id="a" preload="metadata"></audio>
 
 <style>
-main{max-width:720px;margin:0 auto;padding:12px 20px 48px}
+main{max-width:720px;margin:0 auto;padding:12px 20px 56px}
 ol{list-style:none;margin:0;padding:0}
-li button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 4px;min-height:64px}
-li .n{color:var(--mute);font-size:14px}
-li .t{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;line-height:1.15}
-li .d{color:var(--mute);font-size:14px}
-li.on .t,li.on .n{color:var(--eye)}
-footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 40px}
+li{border-bottom:1px solid var(--line)}
+.row{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:16px 4px;min-height:72px}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.ic svg{width:16px;height:16px}
+.t{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;line-height:1.15}
+.d{color:var(--mute);font-size:14px}
+li.on .t{color:var(--eye)}
+li.on .ic{background:var(--eye);border-color:var(--eye);color:#10131d}
+.ctl{display:none;padding:0 4px 18px 62px}
+li.on .ctl{display:block}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+input[type=range]{flex:1;accent-color:var(--eye);height:28px}
+.skip{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.skip button{background:none;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;min-height:44px}
+@media(max-width:480px){.ctl{padding-left:4px}}
 </style>
 <main><ol id="list"></ol></main>
 
 <script>
 {
 const C=[["La telefonata","01-la-telefonata.mp3",557],["Il gatto del papà","02-il-gatto-del-papa.mp3",556],["La palazzina","03-la-palazzina.mp3",473],["Ornella, detta Nella","04-ornella-detta-nella.mp3",455],["Iside","05-iside.mp3",390],["Il ricovero","06-il-ricovero.mp3",522],["Il vuoto nello stomaco","07-il-vuoto-nello-stomaco.mp3",479],["Venerdì sera","08-venerdi-sera.mp3",683],["Lunedì","09-lunedi.mp3",357]];
-const $=id=>document.getElementById(id),a=$('a');
+const $=id=>document.getElementById(id),a=$('a'),list=$('list');
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
 let i=0,speeds=[1,1.25,0.9],sp=0;
 const store={get(){try{return JSON.parse(localStorage.getItem('iside')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('iside',JSON.stringify(v))}catch(e){}}};
-$('list').innerHTML=C.map((c,k)=>`<li><button data-k="${k}"><span class="n">${k+1}</span><span class="t">${c[0]}</span><span class="d">${fmt(c[2])}</span></button></li>`).join('');
-const mark=()=>{document.querySelectorAll('#list li').forEach((li,k)=>li.classList.toggle('on',k===i));$('now').textContent=(i+1)+'. '+C[i][0]};
+list.innerHTML=C.map((c,k)=>`<li><button class="row" data-k="${k}" aria-label="Ascolta ${c[0]}"><span class="ic">${PLAY}</span><span class="t">${c[0]}</span><span class="d">${fmt(c[2])}</span></button>
+<div class="ctl"><div class="bar"><span class="cur">0:00</span><input type="range" class="seek" min="0" max="1000" value="0" aria-label="Posizione"><span class="dur">${fmt(c[2])}</span></div>
+<div class="skip"><button data-act="back">− 15 s</button><button data-act="fwd">+ 30 s</button><button data-act="spd" aria-label="Velocità">1×</button></div></div></li>`).join('');
+const li=()=>list.children[i];
+const icons=()=>[...list.children].forEach((el,k)=>{el.querySelector('.ic').innerHTML=(k===i&&!a.paused)?PAUSE:PLAY});
+const mark=()=>{[...list.children].forEach((el,k)=>el.classList.toggle('on',k===i));icons()};
 const load=(k,t)=>{i=k;a.src='audio/'+C[k][1];a.playbackRate=speeds[sp];mark();if(t)a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})};
 const play=()=>{const p=a.play();if(p)p.catch(()=>{})};
-$('pp').innerHTML=PLAY;
-$('pp').onclick=()=>a.paused?play():a.pause();
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;load(+b.dataset.k,0);play()};
-$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-15)};
-$('fwd').onclick=()=>{a.currentTime=Math.min(a.duration||0,a.currentTime+30)};
-$('spd').onclick=()=>{sp=(sp+1)%speeds.length;a.playbackRate=speeds[sp];$('spd').textContent=String(speeds[sp]).replace('.',',')+'×'};
-$('seek').oninput=e=>{if(a.duration)a.currentTime=e.target.value/1000*a.duration};
-a.onplay=()=>{$('pp').innerHTML=PAUSE;$('pp').setAttribute('aria-label','Pausa')};
-a.onpause=()=>{$('pp').innerHTML=PLAY;$('pp').setAttribute('aria-label','Riproduci')};
-a.ontimeupdate=()=>{$('cur').textContent=fmt(a.currentTime);$('dur').textContent=fmt(a.duration||C[i][2]);if(a.duration)$('seek').value=a.currentTime/a.duration*1000;store.set({i,t:a.currentTime})};
+list.addEventListener('click',e=>{
+ const r=e.target.closest('.row');
+ if(r){const k=+r.dataset.k;if(k===i&&a.src){a.paused?play():a.pause()}else{load(k,0);play()}return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='back')a.currentTime=Math.max(0,a.currentTime-15);
+ if(b.dataset.act==='fwd')a.currentTime=Math.min(a.duration||0,a.currentTime+30);
+ if(b.dataset.act==='spd'){sp=(sp+1)%speeds.length;a.playbackRate=speeds[sp];list.querySelectorAll('[data-act=spd]').forEach(x=>x.textContent=String(speeds[sp]).replace('.',',')+'×')}
+});
+list.addEventListener('input',e=>{if(e.target.classList.contains('seek')&&a.duration)a.currentTime=e.target.value/1000*a.duration});
+a.onplay=icons;a.onpause=icons;
+a.ontimeupdate=()=>{const el=li();el.querySelector('.cur').textContent=fmt(a.currentTime);if(a.duration){el.querySelector('.dur').textContent=fmt(a.duration);el.querySelector('.seek').value=a.currentTime/a.duration*1000}store.set({i,t:a.currentTime})};
 a.onended=()=>{if(i<C.length-1){load(i+1,0);play()}else store.set({i:0,t:0})};
 const s=store.get();s&&C[s.i]?load(s.i,s.t):load(0,0);
 }
